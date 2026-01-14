@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loc de joacă copii Deva | Kitto Land</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Kitto Land – loc de joacă modern pentru copii în Deva. Petreceri aniversare premium, siguranță și distracție.">
+  <meta name="keywords" content="loc de joacă copii Deva, petreceri copii Deva, aniversări copii Deva">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <style>
+    :root {
+      --primary: #FF6B35;
+      --secondary: #FFC93C;
+      --accent: #25D366;
+      --dark: #2C3E50;
+      --light: #F8F9FA;
+      --shadow: rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      color: var(--dark);
+    }
+
+    /* Navbar */
+    .navbar {
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.98) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      margin: 0 0.5rem;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--primary) !important;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 80%;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(135deg, rgba(255,107,53,0.9), rgba(255,201,60,0.8)), 
+                  url('images/hero.jpg') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      margin-bottom: 2rem;
+      font-weight: 300;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .btn-hero {
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: none;
+      background: linear-gradient(135deg, #fff, #f0f0f0);
+      color: var(--primary);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      background: #fff;
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+
+    /* Cards */
+    .card-custom {
+      border: none;
+      border-radius: 25px;
+      padding: 2.5rem;
+      background: #fff;
+      box-shadow: 0 10px 40px var(--shadow);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-custom::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .card-custom:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+
+    .card-custom:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .card-text {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Pricing Cards */
+    .pricing-card {
+      border: none;
+      border-radius: 30px;
+      padding: 3rem 2rem;
+      background: #fff;
+      box-shadow: 0 10px 40px var(--shadow);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 0;
+    }
+
+    .pricing-card:hover::before {
+      opacity: 0.05;
+    }
+
+    .pricing-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 20px 60px rgba(255,107,53,0.3);
+    }
+
+    .pricing-card.featured {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .pricing-card.featured .card-title,
+    .pricing-card.featured .price,
+    .pricing-card.featured .card-text {
+      color: #fff;
+    }
+
+    .pricing-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .price {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 1.5rem 0;
+    }
+
+    .pricing-card.featured .price {
+      color: #fff;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0;
+    }
+
+    .feature-list li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .feature-list i {
+      color: var(--accent);
+      margin-right: 0.5rem;
+    }
+
+    .pricing-card.featured .feature-list li {
+      border-bottom-color: rgba(255,255,255,0.2);
+    }
+
+    .pricing-card.featured .feature-list i {
+      color: #fff;
+    }
+
+    /* Gallery Carousel */
+    .gallery-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .carousel-item {
+      height: 500px;
+      background: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      width: 60px;
+      height: 60px;
+      background: rgba(255,107,53,0.9);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 1;
+    }
+
+    .carousel-control-prev {
+      left: 20px;
+    }
+
+    .carousel-control-next {
+      right: 20px;
+    }
+
+    .carousel-control-prev:hover,
+    .carousel-control-next:hover {
+      background: var(--primary);
+    }
+
+    .carousel-indicators button {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px var(--shadow);
+      position: relative;
+      margin-top: 2rem;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 30px;
+      font-size: 6rem;
+      color: var(--primary);
+      opacity: 0.2;
+      font-family: Georgia, serif;
+    }
+
+    .testimonial-text {
+      font-size: 1.1rem;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: #555;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+    }
+
+    .contact-info {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-info i {
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      vertical-align: middle;
+    }
+
+    .map-container {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      margin-top: 2rem;
+    }
+
+    .map-container iframe {
+      border: 0;
+      filter: grayscale(20%);
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1a1a;
+      color: #bbb;
+      padding: 3rem 0 1.5rem;
+    }
+
+    .footer-content {
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      color: #bbb;
+      text-decoration: none;
+      margin: 0 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .social-icons a {
+      display: inline-block;
+      width: 45px;
+      height: 45px;
+      background: #333;
+      color: #fff;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 45px;
+      margin: 0 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    /* WhatsApp Button */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #25D366, #1ebe57);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      z-index: 1000;
+      box-shadow: 0 10px 30px rgba(37,211,102,0.5);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 40px rgba(37,211,102,0.6);
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 10px 30px rgba(37,211,102,0.5);
+      }
+      50% {
+        box-shadow: 0 10px 40px rgba(37,211,102,0.8);
+      }
+    }
+
+    /* Buttons */
+    .btn-primary-custom {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #fff;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 20px rgba(255,107,53,0.3);
+    }
+
+    .btn-primary-custom:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        height: 100vh;
+      }
+
+      .section {
+        padding: 3rem 0;
+      }
+
+      .pricing-card.featured {
+        transform: scale(1);
+        margin-bottom: 2rem;
+      }
+
+      .carousel-item {
+        height: 300px;
+      }
+
+      .carousel-control-prev,
+      .carousel-control-next {
+        width: 45px;
+        height: 45px;
+      }
+
+      .whatsapp-btn {
+        width: 60px;
+        height: 60px;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#">Kitto Land</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Acasă</a></li>
+          <li class="nav-item"><a class="nav-link" href="#despre">Despre</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pachete">Pachete</a></li>
+          <li class="nav-item"><a class="nav-link" href="#galerie">Galerie</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="en.html">EN</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-content text-center" data-aos="fade-up">
+        <h1>Loc de joacă sigur și modern<br>pentru copii în Deva</h1>
+        <p>Distracție pentru cei mici. Liniște pentru părinți.</p>
+        <a href="https://wa.me/40724031772" class="btn btn-hero">
+          <i class="bi bi-whatsapp me-2"></i>Rezervă pe WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section id="despre" class="section">
+    <div class="container">
+      <h2 class="section-title">De ce Kitto Land?</h2>
+      <div class="row g-4 mt-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="card-custom text-center">
+            <span class="card-icon">🛡️</span>
+            <h3 class="card-title">Siguranță Maximă</h3>
+            <p class="card-text">Spațiu igienizat zilnic cu produse certificate. Toate echipamentele sunt verificate și conforme cu standardele europene de siguranță.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="card-custom text-center">
+            <span class="card-icon">🎉</span>
+            <h3 class="card-title">Petreceri Premium</h3>
+            <p class="card-text">Organizăm petreceri aniversare de neuitat cu animatori profesioniști, decor personalizat și servicii all-inclusive.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card-custom text-center">
+            <span class="card-icon">👨‍👩‍👧</span>
+            <h3 class="card-title">Personal Dedicat</h3>
+            <p class="card-text">Echipa noastră este formată din profesioniști iubitori de copii, pregătiți să ofere cea mai bună experiență pentru cei mici.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pachete" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">Pachete Aniversare</h2>
+      <div class="row g-4 mt-4 justify-content-center">
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="0">
+          <div class="pricing-card text-center">
+            <h3 class="card-title">Standard</h3>
+            <div class="price">99 lei</div>
+            <p class="text-muted">per copil</p>
+            <ul class="feature-list">
+              <li><i class="bi bi-check-circle-fill"></i> 3 ore joc liber</li>
+              <li><i class="bi bi-check-circle-fill"></i> Supraveghere permanentă</li>
+              <li><i class="bi bi-check-circle-fill"></i> Acces la toate facilitățile</li>
+              <li><i class="bi bi-check-circle-fill"></i> Zonă pentru părinți</li>
+            </ul>
+            <a href="https://wa.me/40724031772?text=Doresc%20pachetul%20Standard" class="btn btn-primary-custom mt-3">Rezervă acum</a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="150">
+          <div class="pricing-card featured text-center">
+            <div class="badge bg-warning text-dark mb-3">Cel mai popular</div>
+            <h3 class="card-title">Premium</h3>
+            <div class="price">169 lei</div>
+            <p>per copil</p>
+            <ul class="feature-list">
+              <li><i class="bi bi-check-circle-fill"></i> Tot din Standard +</li>
+              <li><i class="bi bi-check-circle-fill"></i> Animatori profesioniști</li>
+              <li><i class="bi bi-check-circle-fill"></i> Decor tematic personalizat</li>
+              <li><i class="bi bi-check-circle-fill"></i> Muzică și lumini</li>
+              <li><i class="bi bi-check-circle-fill"></i> Meniu copii inclus</li>
+            </ul>
+            <a href="https://wa.me/40724031772?text=Doresc%20pachetul%20Premium" class="btn btn-hero mt-3">Rezervă acum</a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+          <div class="pricing-card text-center">
+            <h3 class="card-title">VIP</h3>
+            <div class="price">249 lei</div>
+            <p class="text-muted">per copil</p>
+            <ul class="feature-list">
+              <li><i class="bi bi-check-circle-fill"></i> Tot din Premium +</li>
+              <li><i class="bi bi-check-circle-fill"></i> All Inclusive</li>
+              <li><i class="bi bi-check-circle-fill"></i> Cadouri pentru copii</li>
+              <li><i class="bi bi-check-circle-fill"></i> Sesiune foto profesională</li>
+              <li><i class="bi bi-check-circle-fill"></i> Tort personalizat</li>
+              <li><i class="bi bi-check-circle-fill"></i> Invitații personalizate</li>
+            </ul>
+            <a href="https://wa.me/40724031772?text=Doresc%20pachetul%20VIP" class="btn btn-primary-custom mt-3">Rezervă acum</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="galerie" class="section gallery-section">
+    <div class="container">
+      <h2 class="section-title">Galerie Foto</h2>
+      <div id="galleryCarousel" class="carousel slide mt-5" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="3"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="d-flex align-items-center justify-content-center h-100 bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+              <div class="text-white text-center p-5">
+                <i class="bi bi-image" style="font-size: 4rem;"></i>
+                <h3 class="mt-3">Imagine 1</h3>
+                <p>Adaugă imaginea ta aici</p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="d-flex align-items-center justify-content-center h-100 bg-gradient" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+              <div class="text-white text-center p-5">
+                <i class="bi bi-image" style="font-size: 4rem;"></i>
+                <h3 class="mt-3">Imagine 2</h3>
+                <p>Adaugă imaginea ta aici</p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="d-flex align-items-center justify-content-center h-100 bg-gradient" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+              <div class="text-white text-center p-5">
+                <i class="bi bi-image" style="font-size: 4rem;"></i>
+                <h3 class="mt-3">Imagine 3</h3>
+                <p>Adaugă imaginea ta aici</p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="d-flex align-items-center justify-content-center h-100 bg-gradient" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+              <div class="text-white text-center p-5">
+                <i class="bi bi-image" style="font-size: 4rem;"></i>
+                <h3 class="mt-3">Imagine 4</h3>
+                <p>Adaugă imaginea ta aici</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Părinți Fericiți</h2>
+      <div class="row g-4 mt-4">
+        <div class="col-md-6" data-aos="fade-right">
+          <div class="testimonial-card">
+            <p class="testimonial-text">"Cel mai curat și mai sigur loc de joacă din Deva! Copilul nostru a fost extrem de încântat. Personalul este minunat și foarte atent cu cei mici. Recomand cu încredere!"</p>
+            <p class="testimonial-author">— Maria și Alexandru P.</p>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-left">
+          <div class="testimonial-card">
+            <p class="testimonial-text">"Am organizat petrecerea de 5 ani a fetiței noastre aici și a fost perfectă! Animatorii au fost profesioniști, decorațiunile superbe, iar copiii s-au distrat de minune. Mulțumim, Kitto Land!"</p>
+            <p class="testimonial-author">— Andreea și Mihai C.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section contact-section">
+    <div class="container text-white">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-info mt-4 text-center" data-aos="fade-up">
+        <p><i class="bi bi-geo-alt-fill"></i> Str. Depozitelor nr. 1, Deva, Hunedoara</p>
+        <p><i class="bi bi-telephone-fill"></i> <a href="tel:+40724031772" class="text-white text-decoration-none">0724 031 772</a></p>
+        <p><i class="bi bi-whatsapp"></i> <a href="https://wa.me/40724031772" class="text-white text-decoration-none">WhatsApp Direct</a></p>
+        <p><i class="bi bi-envelope-fill"></i> <a href="mailto:contact@kittoland.ro" class="text-white text-decoration-none">contact@kittoland.ro</a></p>
+      </div>
+      
+      <div class="map-container" data-aos="zoom-in">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2795.8!2d22.9!3d45.88!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDXCsDUyJzQ4LjAiTiAyMsKwNTQnMDAuMCJF!5e0!3m2!1sro!2sro!4v1234567890" width="100%" height="400" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+
+      <div class="mt-5">
+        <a href="https://wa.me/40724031772" class="btn btn-hero btn-lg">
+          <i class="bi bi-calendar-check me-2"></i>Programează o Vizită
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content text-center">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <h5 class="text-white mb-3">Kitto Land</h5>
+            <p>Cel mai modern loc de joacă pentru copii din Deva. Siguranță, distracție și petreceri de neuitat!</p>
+          </div>
+          <div class="col-md-4">
+            <h5 class="text-white mb-3">Link-uri Rapide</h5>
+            <div class="footer-links">
+              <a href="#home">Acasă</a>
+              <a href="#despre">Despre</a>
+              <a href="#pachete">Pachete</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <h5 class="text-white mb-3">Social Media</h5>
+            <div class="social-icons">
+              <a href="https://facebook.com/kittoland" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+              <a href="https://instagram.com/kittoland" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+              <a href="https://wa.me/40724031772" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <hr style="border-color: #444; margin: 2rem 0;">
+      
+      <div class="text-center">
+        <p class="mb-0">&copy; 2026 Kitto Land Deva. Toate drepturile rezervate.</p>
+        <p class="mb-0 mt-2">
+          <small>
+            <a href="#" class="text-decoration-none" style="color: #888;">Termeni și Condiții</a> | 
+            <a href="#" class="text-decoration-none" style="color: #888;">Politica de Confidențialitate</a>
+          </small>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/40724031772" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Contactează-ne pe WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // Initialize AOS animations
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100,
+      easing: 'ease-in-out'
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+      } else {
+        navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+      }
+    });
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const navbarHeight = document.querySelector('.navbar').offsetHeight;
+          const targetPosition = target.offsetTop - navbarHeight;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+          
+          // Close mobile menu if open
+          const navbarCollapse = document.querySelector('.navbar-collapse');
+          if (navbarCollapse.classList.contains('show')) {
+            navbarCollapse.classList.remove('show');
+          }
+        }
+      });
+    });
+
+    // Auto-play carousel with pause on hover
+    const carousel = document.querySelector('#galleryCarousel');
+    if (carousel) {
+      carousel.addEventListener('mouseenter', function() {
+        bootstrap.Carousel.getInstance(carousel).pause();
+      });
+      carousel.addEventListener('mouseleave', function() {
+        bootstrap.Carousel.getInstance(carousel).cycle();
+      });
+    }
+
+    // Add active class to current nav item on scroll
+    window.addEventListener('scroll', function() {
+      let current = '';
+      const sections = document.querySelectorAll('section[id]');
+      const navbarHeight = document.querySelector('.navbar').offsetHeight;
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - navbarHeight - 100;
+        const sectionHeight = section.offsetHeight;
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Preload hero image
+    const heroImg = new Image();
+    heroImg.src = 'images/hero.jpg';
+  </script>
+
+</body>
+</html>
